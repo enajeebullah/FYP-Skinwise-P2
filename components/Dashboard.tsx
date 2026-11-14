@@ -8,7 +8,6 @@ import SeverityMeter from "./SeverityMeter";
 import WeatherCard from "./WeatherCard";
 import RoutineCard from "./RoutineCard";
 import AnalysisPipeline from "./AnalysisPipeline";
-import TechnicalDetailsCard from "./TechnicalDetailsCard";
 import ImprovementInsights from "./ImprovementInsights";
 import LesionReviewCard from "./LesionReviewCard";
 import { ACNE_CLASS_META, ACNE_CLASS_ORDER, DEFAULT_SAFETY_FLAGS } from "@/lib/constants";
@@ -441,8 +440,6 @@ export default function Dashboard({
         hasWeather={weather !== null}
         reviewed={reviewed || acneResult.total === 0}
       />
-
-      <TechnicalDetailsCard skinInferenceMs={skinInferenceMs} acneInferenceMs={acneInferenceMs} />
 
       <div className="dashboard-quick-actions">
         <p className="dashboard-safety-action text-xs text-muted">

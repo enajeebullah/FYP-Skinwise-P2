@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchWeather, type WeatherData } from "@/lib/weather";
+import { formatWeatherUpdatedAt } from "@/lib/weatherTime";
 
 interface WeatherCardProps {
   onWeatherReady: (weather: WeatherData | null) => void;
@@ -24,9 +25,9 @@ function weatherAdvice(weather: WeatherData): string[] {
     advice.push("Low humidity today — a richer moisturizer helps prevent extra dryness.");
   }
   if (weather.uvIndex >= 3) {
-    advice.push("UV is elevated — sunscreen is strongly recommended before going outside.");
+    advice.push("The recent UV average is elevated — sunscreen is strongly recommended before going outside.");
   } else {
-    advice.push("UV is low right now, but daily sunscreen is still recommended.");
+    advice.push("The recent UV average is low, but daily sunscreen is still recommended.");
   }
   return advice;
 }
@@ -113,7 +114,7 @@ export default function WeatherCard({ onWeatherReady }: WeatherCardProps) {
               </span>
               <span className="weather-metric-copy">
                 <strong>{weather.uvIndex.toFixed(1)}</strong>
-                <small>UV Index · {uvRiskLabel(weather.uvIndex)} risk</small>
+                <small>UV Index (hourly average) · {uvRiskLabel(weather.uvIndex)} risk</small>
               </span>
             </div>
             <div className="weather-illustration" aria-hidden="true">
@@ -121,6 +122,10 @@ export default function WeatherCard({ onWeatherReady }: WeatherCardProps) {
               <span className="weather-cloud" />
             </div>
           </div>
+
+          <p className="mt-2 text-xs text-muted">
+            Updated at {formatWeatherUpdatedAt(weather) ?? "time unavailable"}
+          </p>
 
           <div className="weather-advice">
             <span className="weather-advice-icon" aria-hidden="true">☼</span>

@@ -1,6 +1,7 @@
 import type { SkinClass, SafetyFlags } from "./constants";
 import { activeSafetyReasons } from "./constants";
 import type { WeatherData } from "./weather";
+import { getWeatherLocationHour } from "./weatherTime";
 import type { AcnePattern } from "./acnePattern";
 import type { OverallSeverity } from "./overallSeverity";
 
@@ -87,34 +88,57 @@ function acneCareForNonSevere(
   if (pattern === "clear") return [];
 
   if (severity === "mild") {
-    if (pattern === "comedonal_dominant" || pattern === "mixed") {
+    if (pattern === "comedonal_dominant") {
       return [
         {
           ingredient: "Adapalene (topical retinoid)",
           reason:
-            "A single evidence-supported topical retinoid is generally sufficient for a mild, comedonal-leaning pattern — AAD guidance reserves combination therapy for moderate acne and above.",
+            "Adapalene is selected for a mild comedonal-dominant pattern across skin types.",
           usageTip: dry ? "Start with every other night to reduce irritation risk on dry skin." : undefined,
           timeOfDay: "PM",
         },
       ];
     }
-    // inflammatory_dominant
+
+    if (pattern === "inflammatory_dominant") {
+      if (dry) {
+        return [
+          {
+            ingredient: "Azelaic acid",
+            reason:
+              "Azelaic acid is used here instead of benzoyl peroxide because the predicted skin type is Dry — benzoyl peroxide's drying/irritant profile makes it a less comfortable single-agent choice on dry skin.",
+            timeOfDay: "AM",
+          },
+        ];
+      }
+      return [
+        {
+          ingredient: "Benzoyl peroxide",
+          reason:
+            "A single agent is generally sufficient for a mild, inflammatory-leaning pattern. Benzoyl peroxide is an evidence-supported monotherapy option for acne.",
+          timeOfDay: "AM",
+        },
+      ];
+    }
+
+    // Mixed pattern: dry skin gets azelaic acid; normal and oily skin get
+    // one fixed-combination product.
     if (dry) {
       return [
         {
           ingredient: "Azelaic acid",
           reason:
-            "Azelaic acid is used here instead of benzoyl peroxide because the predicted skin type is Dry — benzoyl peroxide's drying/irritant profile makes it a less comfortable single-agent choice on dry skin.",
+            "Azelaic acid is recommended for a mild mixed pattern on dry skin.",
           timeOfDay: "AM",
         },
       ];
     }
     return [
       {
-        ingredient: "Benzoyl peroxide",
+        ingredient: "Adapalene + Benzoyl peroxide (fixed combination)",
         reason:
-          "A single agent is generally sufficient for a mild, inflammatory-leaning pattern. Benzoyl peroxide is an evidence-supported monotherapy option for acne.",
-        timeOfDay: "AM",
+          "A single fixed-combination product is recommended for a mild mixed pattern with normal or oily skin.",
+        timeOfDay: "PM",
       },
     ];
   }
@@ -125,13 +149,12 @@ function acneCareForNonSevere(
     return [
       {
         ingredient: "Adapalene (topical retinoid)",
-        reason: "First-line topical retinoid, combined with a second topical for moderate acne.",
+        reason:  "Adapalene helps target clogged pores and comedonal acne as part of the moderate-acne routine.",
         timeOfDay: "PM",
       },
       {
         ingredient: "Azelaic acid",
-        reason:
-          "Used in place of benzoyl peroxide because the predicted skin type is Dry, to reduce the irritation risk of a two-active combination.",
+        reason: "Azelaic acid is selected as an alternative to benzoyl peroxide for dry skin, providing an additional acne-care option while considering the risk of dryness and irritation.",
         timeOfDay: "AM",
       },
     ];
@@ -227,7 +250,7 @@ export function generateRoutine({
   }
 
   // ── Sunscreen (skin type + UV) ────────────────────────────────────────────
-  const currentHour = new Date().getHours();
+  const currentHour = getWeatherLocationHour(weather) ?? new Date().getHours();
   const isNightTime = currentHour < 6 || currentHour >= 20;
   let sunscreen: string;
   let sunscreenReason: string;
@@ -241,15 +264,15 @@ if (isNightTime) {
 } else if (uv !== undefined && uv <= 2) {
   sunscreen = "Broad-spectrum SPF 30, non-comedogenic";
   sunscreenReason =
-    `Current UV index is ${uv} (low). If you spend time outdoors, use broad-spectrum SPF 30 sunscreen. Choose a non-comedogenic formula suitable for ${skinLabel.toLowerCase()} skin.`;
+    `Recent hourly average UV index is ${uv} (low). If you spend time outdoors, use broad-spectrum SPF 30 sunscreen. Choose a non-comedogenic formula suitable for ${skinLabel.toLowerCase()} skin.`;
 } else if (uv !== undefined && uv < 6) {
   sunscreen = "Broad-spectrum SPF 30+, non-comedogenic";
   sunscreenReason =
-    `Current UV index is ${uv} (moderate). Broad-spectrum SPF 30+ sunscreen is recommended, especially when spending time outdoors. Choose a non-comedogenic formula suitable for ${skinLabel.toLowerCase()} skin.`;
+    `Recent hourly average UV index is ${uv} (moderate). Broad-spectrum SPF 30+ sunscreen is recommended, especially when spending time outdoors. Choose a non-comedogenic formula suitable for ${skinLabel.toLowerCase()} skin.`;
 } else if (uv !== undefined && uv >= 6) {
   sunscreen = "Broad-spectrum SPF 50+, non-comedogenic";
   sunscreenReason =
-    `Current UV index is ${uv} (high or above). Use broad-spectrum SPF 50+ sunscreen and reapply at least every 2 hours outdoors, and after swimming or sweating. Choose a non-comedogenic formula suitable for ${skinLabel.toLowerCase()} skin.`;
+    `Recent hourly average UV index is ${uv} (high or above). Use broad-spectrum SPF 50+ sunscreen and reapply at least every 2 hours outdoors, and after swimming or sweating. Choose a non-comedogenic formula suitable for ${skinLabel.toLowerCase()} skin.`;
 } else {
   sunscreen = "Broad-spectrum SPF 30+, non-comedogenic";
   sunscreenReason =

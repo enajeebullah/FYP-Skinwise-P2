@@ -8879,3 +8879,169 @@ input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .landing-feature-card,.landing-button { transition: none; }
 }
+
+/* Patient consultation hub: lavender and indigo refresh, scoped to /consultations. */
+.consultation-page {
+  --consultation-ink: #17164f;
+  --consultation-indigo: #4936c7;
+  --consultation-violet: #7464e8;
+  --consultation-line: #e4e1fa;
+  gap: 25px;
+  padding-top: 24px;
+}
+
+.consultation-hero {
+  position: relative;
+  display: grid;
+  min-height: 270px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, .7fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #dcd8ff;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 38% 95% at 85% 42%, rgba(180, 183, 255, .55), transparent 72%),
+    radial-gradient(ellipse 32% 100% at 62% 100%, rgba(208, 198, 255, .58), transparent 76%),
+    linear-gradient(112deg, #f4f2ff 0%, #eae7ff 53%, #d9ddff 100%);
+  padding: clamp(26px, 4vw, 48px);
+  box-shadow: 0 18px 46px rgba(66, 54, 161, .1);
+}
+
+.consultation-hero::before {
+  position: absolute;
+  top: -112px;
+  right: 23%;
+  width: 330px;
+  height: 430px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 48%;
+  background: rgba(255, 255, 255, .14);
+  content: "";
+  transform: rotate(25deg);
+}
+
+.consultation-hero-copy { position: relative; z-index: 2; max-width: 720px; }
+.consultation-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0; border: 1px solid rgba(115, 98, 220, .12); border-radius: 999px; background: rgba(255, 255, 255, .64); padding: 7px 12px 7px 8px; color: #4936c7; font-size: 12px; font-weight: 700; }
+.consultation-eyebrow-icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #e9e5ff; }
+.consultation-eyebrow-icon svg { width: 17px; height: 17px; }
+.consultation-hero h1 { margin: 18px 0 0; color: #17164f; font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(34px, 4.1vw, 54px); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; }
+.consultation-hero-description { max-width: 620px; margin: 13px 0 0; color: #37376f; font-size: clamp(14px, 1.35vw, 17px); line-height: 1.65; }
+.consultation-hero-details { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.consultation-slot-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(80, 60, 196, .17); border-radius: 999px; background: rgba(255, 255, 255, .82); padding: 9px 14px; color: #30238e; font-size: 12px; font-weight: 700; box-shadow: 0 6px 16px rgba(69, 54, 170, .08); }
+.consultation-slot-pill > span { font-size: 19px; line-height: .8; }
+.consultation-hero-note { color: #5c5888; font-size: 12px; font-weight: 550; }
+.consultation-hero-art { position: relative; z-index: 1; width: min(100%, 280px); aspect-ratio: 1; justify-self: center; overflow: hidden; border: 3px solid #d9d4ff; border-radius: 50%; background: #f8f7ff; box-shadow: 0 18px 42px rgba(60, 52, 157, .2); }
+.consultation-hero-portrait { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 52% 15%; transform: scale(1.12); transform-origin: center top; }
+
+.consultation-section-heading,.consultation-appointments-heading { min-height: 58px; }
+.consultation-section-title-wrap { display: flex; align-items: center; gap: 13px; }
+.consultation-section-icon { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border: 1px solid #e4e0ff; border-radius: 15px; background: linear-gradient(145deg, #f3f0ff, #e7e3ff); color: #5b48d4; box-shadow: 0 5px 13px rgba(80, 62, 184, .08); }
+.consultation-section-icon svg { width: 25px; height: 25px; }
+.consultation-section-kicker { margin: 0; color: #7369bf; font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.consultation-section-heading h2,.consultation-appointments-heading h2 { color: var(--consultation-ink); font-size: clamp(22px, 2vw, 27px); font-weight: 650; letter-spacing: -.025em; }
+.consultation-result-count { margin: 0; border: 1px solid #e4e1f8; border-radius: 999px; background: rgba(255, 255, 255, .82); padding: 8px 13px; color: #625a9e; font-size: 12px; font-weight: 650; }
+
+.consultation-doctor-grid { gap: 16px !important; }
+.consultation-doctor-card { position: relative; min-height: 100%; border-color: #e7e4f8 !important; border-radius: 21px !important; background: linear-gradient(155deg, #fff 0%, #fff 66%, #faf9ff 100%); padding: 21px !important; box-shadow: 0 9px 26px rgba(44, 42, 108, .055) !important; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease !important; }
+.consultation-doctor-card:hover { transform: translateY(-3px) !important; border-color: #c8c0f7 !important; box-shadow: 0 16px 34px rgba(62, 51, 164, .12) !important; }
+.consultation-doctor-card > div:first-child img,.consultation-doctor-card > div:first-child > div:first-child { width: 64px; height: 64px; border-color: #e0dcfa; background: linear-gradient(145deg, #efedff, #ddd9ff); color: #4d3bc6; }
+.consultation-doctor-card h3 { color: #1d1a58; font-size: 15px; }
+.consultation-doctor-card > div:first-child > div:last-child > p { color: #74708f; }
+.consultation-doctor-card > p.mt-4 { border: 1px solid #e7e2ff; background: #f2efff; color: #5542c7; }
+.consultation-doctor-card > p.mt-3 { color: #706c89; }
+.consultation-doctor-card > div.mt-5 { border-color: #eeeafb; }
+.consultation-doctor-card > div.mt-5 span:first-child { color: #77738e; }
+.consultation-doctor-card > div.mt-5 span:last-child { color: #302c67; }
+.consultation-doctor-card button { border-radius: 12px; background: linear-gradient(105deg, #5140ce, #6b58e0); box-shadow: 0 8px 18px rgba(77, 59, 196, .19); }
+.consultation-doctor-card button:hover { background: linear-gradient(105deg, #4232b7, #5e4acb); box-shadow: 0 11px 22px rgba(77, 59, 196, .24); }
+.consultation-empty-state { border-color: #e1ddf7 !important; border-radius: 20px !important; box-shadow: 0 7px 20px rgba(57, 47, 128, .045); }
+
+.consultation-request { border-color: #dcd7fa !important; border-radius: 24px !important; box-shadow: 0 16px 38px rgba(52, 46, 126, .1) !important; }
+.consultation-request-heading { border-color: #e5e1fa !important; background: linear-gradient(105deg, #f1efff, #fff 52%, #f5f3ff) !important; }
+.consultation-request-heading > p:first-child { color: #6250ce !important; }
+.consultation-request-heading h2 { color: #201c63; }
+.consultation-request form > div { border-color: #e8e5f6 !important; border-radius: 16px !important; background: #faf9ff !important; }
+.consultation-request form > div p:first-child { color: #393273 !important; }
+.consultation-request label { color: #36336a; }
+.consultation-request input,.consultation-request select,.consultation-request textarea { border-color: #dcd9ed !important; border-radius: 10px !important; color: #272653; }
+.consultation-request input:focus,.consultation-request select:focus,.consultation-request textarea:focus { border-color: #7d6ee3 !important; outline: none; box-shadow: 0 0 0 3px rgba(111, 94, 222, .14); }
+.consultation-request form > div:last-child button[type="submit"] { border-radius: 11px; background: linear-gradient(105deg, #4e3bc8, #6d5ade); box-shadow: 0 7px 17px rgba(77, 59, 196, .18); }
+.consultation-request form > div:last-child button[type="button"] { border-color: #dedbf0; border-radius: 11px; background: white; }
+
+.consultation-appointments { margin-top: 36px !important; }
+.appointment-filter-list { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; gap: 6px; border: 1px solid #e5e2f7; border-radius: 999px; background: rgba(255, 255, 255, .7); padding: 5px; box-shadow: 0 5px 16px rgba(56, 49, 129, .045); }
+.appointment-filter { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; padding: 0 13px; color: #56527e; font-size: 12px; font-weight: 650; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+.appointment-filter span { display: inline-grid; min-width: 20px; height: 20px; place-items: center; border-radius: 999px; background: #eeecfa; padding: 0 5px; color: #635e8d; font-size: 10px; }
+.appointment-filter:hover { background: #f1efff; color: #4030b2; }
+.appointment-filter.active { background: linear-gradient(105deg, #4937c4, #6a57dc); color: white; box-shadow: 0 5px 13px rgba(72, 55, 188, .22); }
+.appointment-filter.active span { background: rgba(255, 255, 255, .19); color: white; }
+.appointment-filter:focus-visible,.consultation-page button:focus-visible,.consultation-page a:focus-visible { outline: 3px solid rgba(112, 95, 222, .42); outline-offset: 3px; }
+.consultation-appointment-grid { align-items: start; gap: 16px !important; }
+.consultation-appointment-card { min-width: 0; border-color: #e3e0f7 !important; border-radius: 21px !important; background: linear-gradient(155deg, #fff, #fff 68%, #faf9ff); box-shadow: 0 9px 26px rgba(44, 42, 108, .065) !important; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.consultation-appointment-card:hover { transform: translateY(-2px); border-color: #c8c0f7 !important; box-shadow: 0 15px 32px rgba(62, 51, 164, .12) !important; }
+.consultation-status-card-confirmed { border-left: 4px solid #5742d1 !important; }
+.consultation-status-card-pending { border-left: 4px solid #e2a333 !important; }
+.consultation-status-card-completed { border-left: 4px solid #5b9de9 !important; }
+.consultation-status-card-cancelled,.consultation-status-card-rejected { border-left: 4px solid #d5727c !important; }
+.consultation-appointment-summary { min-height: 142px; align-items: center !important; border-bottom: 1px solid #efedf8; background: linear-gradient(120deg, rgba(250, 249, 255, .9), rgba(255, 255, 255, .88)); padding: 20px !important; }
+.consultation-appointment-summary > div:first-child > p:first-child { color: #766bb4; font-size: 10px; letter-spacing: .1em; }
+.consultation-appointment-summary h3 { color: #1d1a58; font-size: 19px; letter-spacing: -.02em; }
+.consultation-appointment-summary h3 + p { color: #77728f; }
+.consultation-appointment-datetime { gap: 8px !important; color: #2f2d65 !important; font-size: 13px !important; font-weight: 600; }
+.consultation-appointment-datetime svg { width: 18px; height: 18px; flex: 0 0 18px; color: #6454d5; }
+.consultation-appointment-summary p.mt-3 { border: 1px solid #ebe8f8; background: #f7f6ff !important; color: #5f5c7e !important; }
+.consultation-status-badge { border-color: transparent !important; padding: 7px 11px !important; }
+.consultation-status-card-pending .consultation-status-badge { background: #fff5df !important; color: #94610c !important; }
+.consultation-status-card-confirmed .consultation-status-badge { background: #e8f6ed !important; color: #1b7542 !important; }
+.consultation-status-card-completed .consultation-status-badge { background: #eaf2ff !important; color: #2865b5 !important; }
+.consultation-status-card-cancelled .consultation-status-badge,.consultation-status-card-rejected .consultation-status-badge { background: #fff0f1 !important; color: #a5404a !important; }
+.consultation-payment-panel { border-color: #e9e6f6 !important; border-radius: 15px !important; background: linear-gradient(135deg, #f7f6ff, #f8fbff) !important; }
+.consultation-appointment-actions { border-color: #eeecf7 !important; padding: 14px 20px !important; }
+.consultation-appointment-actions button,.consultation-appointment-actions a { min-height: 44px; border-radius: 11px !important; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.consultation-appointment-actions .consultation-open-chat { border: 1px solid transparent !important; background: linear-gradient(105deg, #4e3bc8, #6d58df) !important; padding: 0 19px !important; color: white !important; font-weight: 700 !important; box-shadow: 0 7px 16px rgba(77, 59, 196, .2); }
+.consultation-appointment-actions .consultation-open-chat:hover { background: linear-gradient(105deg, #4231b8, #5d49ca) !important; box-shadow: 0 10px 20px rgba(77, 59, 196, .27); }
+.consultation-appointment-actions .consultation-join-call { border: 1px solid #7062dc !important; background: #fff !important; padding: 0 17px !important; color: #4b3bc2 !important; }
+.consultation-appointment-actions .consultation-join-call:hover { background: #f4f2ff !important; }
+.consultation-appointment-actions button:not(.consultation-open-chat) { border-color: #e6e2f2 !important; background: white; }
+.consultation-appointment-actions button:not(.consultation-open-chat):hover { background: #f7f5ff; }
+
+@media (min-width: 1100px) {
+  .consultation-appointment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .consultation-page { gap: 20px; padding-top: 16px; }
+  .consultation-hero { min-height: 230px; grid-template-columns: minmax(0, 1fr) 180px; gap: 8px; padding: 25px; }
+  .consultation-hero-art { width: 180px; }
+  .consultation-section-icon { width: 43px; height: 43px; flex-basis: 43px; }
+  .consultation-doctor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 560px) {
+  .consultation-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 23px 21px; }
+  .consultation-hero h1 { max-width: 360px; font-size: clamp(32px, 9vw, 42px); }
+  .consultation-hero-description { max-width: 100%; font-size: 13px; }
+  .consultation-hero-art { position: absolute; right: -34px; bottom: -38px; width: 155px; opacity: 1; }
+  .consultation-hero-details { align-items: flex-start; flex-direction: column; gap: 9px; margin-top: 17px; }
+  .consultation-slot-pill { font-size: 11px; }
+  .consultation-doctor-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .consultation-doctor-card { padding: 18px !important; }
+  .consultation-section-title-wrap { gap: 10px; }
+  .consultation-section-icon { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; }
+  .consultation-section-icon svg { width: 22px; height: 22px; }
+  .consultation-result-count { padding: 7px 10px; font-size: 10px; }
+  .appointment-filter-list { width: 100%; flex-wrap: nowrap; overflow-x: auto; border-radius: 17px; }
+  .appointment-filter { min-height: 36px; flex: 0 0 auto; padding: 0 11px; font-size: 11px; }
+  .consultation-appointment-grid { grid-template-columns: minmax(0, 1fr); }
+  .consultation-appointment-summary { min-height: 0; align-items: flex-start !important; padding: 17px !important; }
+  .consultation-appointment-summary h3 { font-size: 17px; }
+  .consultation-appointment-actions { padding: 12px 15px !important; }
+  .consultation-appointment-actions button,.consultation-appointment-actions a { flex: 1 1 auto; justify-content: center; }
+  .consultation-appointment-actions .consultation-open-chat { flex-basis: 100%; }
+  .consultation-request form { padding: 17px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consultation-doctor-card,.consultation-appointment-card,.appointment-filter,.consultation-appointment-actions button,.consultation-appointment-actions a { transition: none; }
+  .consultation-doctor-card:hover,.consultation-appointment-card:hover { transform: none; }
+}

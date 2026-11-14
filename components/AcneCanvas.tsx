@@ -35,7 +35,7 @@ const AcneCanvas = forwardRef<HTMLCanvasElement, AcneCanvasProps>(
           ctx.lineWidth = lineWidth;
           ctx.strokeRect(box.x1, box.y1, box.x2 - box.x1, box.y2 - box.y1);
 
-          const label = `${meta.label} ${(box.score * 100).toFixed(0)}%`;
+          const label = meta.label;
           const textWidth = ctx.measureText(label).width;
           const textHeight = Math.max(14, Math.round(img.naturalWidth / 40));
 

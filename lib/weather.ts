@@ -5,6 +5,12 @@ export interface WeatherData {
   humidityPct: number;
   uvIndex: number;
   locationLabel: string;
+  /** Open-Meteo's current.time value, retained exactly as returned. */
+  currentTime?: string | null;
+  /** IANA timezone returned for the requested GPS coordinates. */
+  timezone?: string | null;
+  /** Offset for the returned timezone at request time. */
+  utcOffsetSeconds?: number | null;
 }
 
 /**
@@ -41,5 +47,11 @@ export async function fetchWeather(): Promise<WeatherData> {
     humidityPct: json.current.relative_humidity_2m,
     uvIndex: json.current.uv_index,
     locationLabel: `${latitude.toFixed(2)}, ${longitude.toFixed(2)}`,
+    currentTime: typeof json.current?.time === "string" ? json.current.time : null,
+    timezone: typeof json.timezone === "string" ? json.timezone : null,
+    utcOffsetSeconds:
+      typeof json.utc_offset_seconds === "number" && Number.isFinite(json.utc_offset_seconds)
+        ? json.utc_offset_seconds
+        : null,
   };
 }

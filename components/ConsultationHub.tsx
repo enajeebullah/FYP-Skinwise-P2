@@ -20,6 +20,7 @@ interface Doctor {
 }
 
 type AppointmentStatus = "pending" | "confirmed" | "completed" | "cancelled" | "rejected";
+type AppointmentFilter = "all" | "pending" | "confirmed" | "completed" | "closed";
 
 interface Appointment {
   id: string;
@@ -234,6 +235,7 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
   const lastBookableDate = addDays(today, 30);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [appointmentFilter, setAppointmentFilter] = useState<AppointmentFilter>("all");
   const [consultationPayments, setConsultationPayments] = useState<ConsultationPayment[]>([]);
   const [refundRequests, setRefundRequests] = useState<ConsultationRefundRequest[]>([]);
   const [refundReasons, setRefundReasons] = useState<Record<string, string>>({});
@@ -622,37 +624,64 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
     setSending(false);
   }
 
+  const visibleAppointments = appointments.filter((appointment) => {
+    if (appointmentFilter === "all") return true;
+    if (appointmentFilter === "closed") {
+      return appointment.status === "cancelled" || appointment.status === "rejected";
+    }
+    return appointment.status === appointmentFilter;
+  });
+
   return (
-    <main className="dashboard-content animate-fadeUp">
+    <main className="dashboard-content animate-fadeUp consultation-page">
       <CallCenter />
-      <header className="mb-8 rounded-3xl border border-[#D9E8F7] bg-gradient-to-br from-white via-white to-[#EDF6FF] p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3978C5]">Online care</p>
-        <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-display text-3xl text-ink sm:text-4xl">Consult a dermatologist</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              Find a dermatologist, choose an available 15-minute slot, and send an appointment request. Your request stays pending until it is reviewed.
-            </p>
+      <header className="consultation-hero">
+        <div className="consultation-hero-copy">
+          <p className="consultation-eyebrow">
+            <span className="consultation-eyebrow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 3v5a6 6 0 0 0 12 0V3" />
+                <path d="M6 5H4a2 2 0 0 1-2-2M18 5h2a2 2 0 0 0 2-2M12 14v2a4 4 0 0 0 8 0v-1" />
+                <circle cx="20" cy="13" r="1.5" />
+              </svg>
+            </span>
+            Online dermatologist care
+          </p>
+          <h1>Consult a dermatologist</h1>
+          <p className="consultation-hero-description">
+            Get expert guidance for your skin concerns. Choose a specialist, find a time that works, and continue the conversation in your private appointment chat.
+          </p>
+          <div className="consultation-hero-details">
+            <span className="consultation-slot-pill"><span aria-hidden="true">◷</span> 15-minute appointment slots</span>
+            <span className="consultation-hero-note">Personalized care, at your pace</span>
           </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#C8DCF5] bg-white px-3 py-2 text-xs font-medium text-[#175BB3]">
-            <span className="h-2 w-2 rounded-full bg-[#4C9BE4]" />
-            15-minute appointment slots
-          </span>
+        </div>
+        <div className="consultation-hero-art">
+          <img
+            className="consultation-hero-portrait"
+            src="/images/dermatologist-portrait.png"
+            alt="Dermatologist in a white coat"
+          />
         </div>
       </header>
 
       {error && <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
 
-      <section aria-labelledby="doctor-list-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Find your specialist</p>
-            <h2 id="doctor-list-heading" className="mt-1 font-display text-2xl text-ink">Available dermatologists</h2>
+      <section aria-labelledby="doctor-list-heading" className="consultation-specialists space-y-4">
+        <div className="consultation-section-heading flex flex-wrap items-end justify-between gap-3">
+          <div className="consultation-section-title-wrap">
+            <span className="consultation-section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="m9 15 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <p className="consultation-section-kicker">Find your specialist</p>
+              <h2 id="doctor-list-heading" className="mt-1 font-display text-2xl text-ink">Available dermatologists</h2>
+            </div>
           </div>
-          {!loading && doctors.length > 0 && <p className="text-sm text-muted">{doctors.length} {doctors.length === 1 ? "specialist" : "specialists"}</p>}
+          {!loading && doctors.length > 0 && <p className="consultation-result-count">{doctors.length} {doctors.length === 1 ? "specialist" : "specialists"} available</p>}
         </div>
         {loading ? (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="Loading dermatologists">
+          <div className="consultation-doctor-grid grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="Loading dermatologists">
             {[0, 1, 2].map((item) => (
               <div key={item} className="animate-pulse rounded-2xl border border-line bg-white p-5">
                 <div className="flex items-center gap-3">
@@ -674,9 +703,9 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
             <p className="mt-1 text-sm text-muted">Please check back later for available consultation providers.</p>
           </div>
         ) : (
-          <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="consultation-doctor-grid grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
             {doctors.map((doctor) => (
-              <article key={doctor.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8DCF5] hover:shadow-md">
+              <article key={doctor.id} className="consultation-doctor-card flex min-w-0 flex-col rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8DCF5] hover:shadow-md">
                 <div className="flex items-start gap-3">
                   {doctor.image_url ? (
                     <img src={doctor.image_url} alt="" className="h-14 w-14 shrink-0 rounded-full border border-line object-cover" />
@@ -743,8 +772,8 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
       </section>
 
       {selectedDoctor && (
-        <section className="mt-7 overflow-hidden rounded-3xl border border-[#C8DCF5] bg-white shadow-[0_18px_50px_rgba(23,59,115,0.09)]" aria-labelledby="request-heading">
-          <div className="border-b border-[#DCE9F6] bg-gradient-to-r from-[#F4F9FF] via-white to-[#EFFAF8] px-5 py-5 sm:px-7">
+        <section className="consultation-request mt-7 overflow-hidden rounded-3xl border border-[#C8DCF5] bg-white shadow-[0_18px_50px_rgba(23,59,115,0.09)]" aria-labelledby="request-heading">
+          <div className="consultation-request-heading border-b border-[#DCE9F6] bg-gradient-to-r from-[#F4F9FF] via-white to-[#EFFAF8] px-5 py-5 sm:px-7">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#3978C5]">Appointment request</p>
             <h2 id="request-heading" className="mt-1 font-display text-xl text-ink sm:text-2xl">Request with {selectedDoctor.name}</h2>
             <p className="mt-1 text-sm leading-6 text-muted">Choose a preferred time and share the details your dermatologist needs to prepare. Your request remains pending until reviewed.</p>
@@ -861,14 +890,40 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
         </section>
       )}
 
-      <section className="mt-10 space-y-4" aria-labelledby="my-appointments-heading">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your care</p>
-            <h2 id="my-appointments-heading" className="mt-1 font-display text-2xl text-ink">My appointments</h2>
+      <section className="consultation-appointments mt-10 space-y-4" aria-labelledby="my-appointments-heading">
+        <div className="consultation-appointments-heading flex flex-wrap items-end justify-between gap-3">
+          <div className="consultation-section-title-wrap">
+            <span className="consultation-section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="M8 13h3v3H8zM14 13h2"/></svg>
+            </span>
+            <div>
+              <p className="consultation-section-kicker">Your care</p>
+              <h2 id="my-appointments-heading" className="mt-1 font-display text-2xl text-ink">My appointments</h2>
+            </div>
           </div>
-          {!loading && appointments.length > 0 && <p className="text-sm text-muted">{appointments.length} total</p>}
+          {!loading && appointments.length > 0 && <p className="consultation-result-count">{appointments.length} total</p>}
         </div>
+        {!loading && appointments.length > 0 && (
+          <div className="appointment-filter-list" role="group" aria-label="Filter appointments by status">
+            {[
+              { id: "all" as const, label: "All", count: appointments.length },
+              { id: "pending" as const, label: "Pending", count: appointments.filter((appointment) => appointment.status === "pending").length },
+              { id: "confirmed" as const, label: "Confirmed", count: appointments.filter((appointment) => appointment.status === "confirmed").length },
+              { id: "completed" as const, label: "Completed", count: appointments.filter((appointment) => appointment.status === "completed").length },
+              { id: "closed" as const, label: "Closed", count: appointments.filter((appointment) => appointment.status === "cancelled" || appointment.status === "rejected").length },
+            ].map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                className={`appointment-filter${appointmentFilter === filter.id ? " active" : ""}`}
+                aria-pressed={appointmentFilter === filter.id}
+                onClick={() => setAppointmentFilter(filter.id)}
+              >
+                {filter.label}<span>{filter.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
         {notice && <p role="status" className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{notice}</p>}
         {cancellationError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{cancellationError}</p>}
         {paymentError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{paymentError}</p>}
@@ -885,9 +940,14 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
               <p className="mt-1 text-sm text-muted">Choose a dermatologist above to send your first appointment request.</p>
             </div>
           )
+        ) : !loading && visibleAppointments.length === 0 ? (
+          <div className="consultation-empty-state rounded-2xl border border-dashed border-[#D9D5F4] bg-white p-7 text-center">
+            <p className="font-medium text-ink">No {appointmentFilter === "closed" ? "closed" : appointmentFilter} appointments</p>
+            <p className="mt-1 text-sm text-muted">Choose another status above to see more of your consultations.</p>
+          </div>
         ) : (
-          !loading && <div className="grid gap-3">
-            {appointments.map((appointment) => {
+          !loading && <div className="consultation-appointment-grid grid gap-3">
+            {visibleAppointments.map((appointment) => {
               const meetingHref = safeMeetingHref(appointment.meeting_link);
               const consultationPayment = consultationPayments.find(
                 (payment) => payment.appointment_id === appointment.id
@@ -901,15 +961,16 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
                 Number.isFinite(appointment.doctor?.consultation_fee) &&
                 (appointment.doctor?.consultation_fee ?? 0) > 0;
               return (
-                <article key={appointment.id} className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-                  <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:justify-between sm:p-5">
+                <article key={appointment.id} className={`consultation-appointment-card consultation-status-card-${appointment.status} overflow-hidden rounded-2xl border border-line bg-white shadow-sm`}>
+                  <div className="consultation-appointment-summary flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:justify-between sm:p-5">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                         {appointment.status === "confirmed" && isUpcoming ? "Upcoming consultation" : "Consultation"}
                       </p>
                       <h3 className="mt-1 font-semibold text-ink">{appointment.doctor?.name?.trim() || "Dermatologist"}</h3>
                       {appointment.doctor?.specialization?.trim() && <p className="mt-0.5 text-sm text-muted">{appointment.doctor.specialization}</p>}
-                      <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/80">
+                      <div className="consultation-appointment-datetime mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/80">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/><path d="M8 13h2M14 13h2M8 17h2"/></svg>
                         <span>{formatDate(appointment.appointment_date)}</span>
                         <span aria-hidden="true" className="text-muted">·</span>
                         <span>{formatTime(appointment.appointment_time)}</span>
@@ -920,12 +981,12 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
                         </p>
                       )}
                     </div>
-                    <span className={`inline-flex w-fit shrink-0 items-center rounded-full border px-3 py-1.5 text-xs font-semibold ${appointmentStatusStyle(appointment.status, isUpcoming)}`}>
+                    <span className={`consultation-status-badge inline-flex w-fit shrink-0 items-center rounded-full border px-3 py-1.5 text-xs font-semibold ${appointmentStatusStyle(appointment.status, isUpcoming)}`}>
                       {appointment.status === "confirmed" && isUpcoming ? "Upcoming · Confirmed" : appointment.status.charAt(0).toUpperCase() + appointment.status.slice(1)}
                     </span>
                   </div>
                   {(isPaymentEligible || consultationPayment) && (
-                    <div className="mx-4 mb-4 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] p-3 sm:mx-5 sm:mb-5">
+                    <div className="consultation-payment-panel mx-4 mb-4 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] p-3 sm:mx-5 sm:mb-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-ink">Payment</p>
                         <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#53698E]">DEMO · NO REAL MONEY</span>
@@ -1032,14 +1093,14 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
                   {((appointment.status === "pending" && isUpcoming) ||
                     appointment.status === "confirmed" ||
                     appointment.status === "completed") && (
-                    <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3 sm:px-5">
+                    <div className="consultation-appointment-actions flex flex-wrap items-center gap-2 border-t border-line px-4 py-3 sm:px-5">
                       {appointment.status === "confirmed" && meetingHref && (
-                        <a href={meetingHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center rounded-lg bg-[#175BB3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#124A91]">
+                        <a href={meetingHref} target="_blank" rel="noopener noreferrer" className="consultation-join-call inline-flex min-h-10 items-center rounded-lg bg-[#175BB3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#124A91]">
                           Join consultation
                         </a>
                       )}
                       {appointment.status === "confirmed" && !meetingHref && (
-                        <p className="text-sm text-muted">Your appointment is confirmed. The meeting link will be shared here.</p>
+                        <p className="text-sm text-muted">Your appointment is confirmed. Start a private conversation with your dermatologist.</p>
                       )}
                       {(appointment.status === "pending" || appointment.status === "confirmed") &&
                         isUpcoming && (
@@ -1059,7 +1120,7 @@ export default function ConsultationHub({ patientId }: { patientId: string }) {
                           onClick={() => setOpenChatAppointmentId(
                             openChatAppointmentId === appointment.id ? null : appointment.id
                           )}
-                          className="min-h-10 rounded-lg border border-line px-3 py-2 text-sm font-medium text-ink hover:bg-paper"
+                          className="consultation-open-chat min-h-10 rounded-lg border border-line px-3 py-2 text-sm font-medium text-ink hover:bg-paper"
                         >
                           {openChatAppointmentId === appointment.id ? "Close chat" : "Open chat"}
                         </button>

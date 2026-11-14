@@ -66,12 +66,12 @@ export default function LesionReviewCard({
         <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
           Confirm lesion counts
         </p>
-        <Tooltip text="YOLO11m's detections pre-fill these counts, but scoring only ever uses what's confirmed here — never raw model output directly. Check each count against the annotated photo above and correct anything that looks off." />
+        <Tooltip text="These counts are filled in from the highlighted spots. Compare them with your photo, correct anything that looks wrong, and confirm the counts below." />
       </div>
       <p className="text-xs text-muted mb-5">
         {landmarksAvailable
-          ? "Pre-filled from the detected boxes above, split left/right using facial landmarks — check against your photo and correct anything that looks off."
-          : "Facial landmarks weren't available to auto-split left/right — comedone and nodule counts are pre-filled, but please enter the left/right papule and pustule split yourself, looking at the annotated photo above."}
+          ? "Counts are filled in from the highlighted spots and separated by side of your face. Check them against your photo and correct anything that looks wrong."
+          : "Comedone and nodule counts are filled in from the highlighted spots. Enter papule and pustule counts for each side of your face, then check all counts against your photo."}
       </p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
