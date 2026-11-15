@@ -157,15 +157,15 @@ export default function ScannerApp({ userId }: { userId: string }) {
           <img src="/images/scan-hero-portrait.webp" alt="" />
         </div>
         <p className="scanner-eyebrow font-mono text-xs uppercase tracking-wider text-muted mb-4">
-          Photo in → reading out
+          Healthy skin. Confident you.
         </p>
         <h1 className="scanner-title font-display text-[2.6rem] sm:text-5xl leading-[1.08]">
-          A clearer picture of your skin.
+          Scan your skin.<br />
+          Get personalized <span className="scanner-title-accent">care.</span>
         </h1>
         <p className="scanner-description mt-5 text-[17px] leading-relaxed text-ink/75 max-w-md">
-          Start with a clear frontal photo. SkinWISE analyses visible skin
-          characteristics and acne, then brings your results together in a
-          personal skin dashboard.
+          Upload a clear photo or use your camera to analyze your skin type
+          and acne, then explore personalized skincare recommendations.
         </p>
 
         <ol className="scanner-flow" aria-label="Analysis steps">
@@ -174,23 +174,34 @@ export default function ScannerApp({ userId }: { userId: string }) {
           <li><span>03</span> Review results</li>
         </ol>
 
-        <div className="scanner-skin-types mt-8">
-          {(["dry", "normal", "oily"] as const).map((c) => (
-            <div key={c} className={`scanner-skin-card scanner-skin-card-${c}`}>
-              <span
-                className="scanner-skin-indicator"
-                aria-hidden="true"
-              />
-              <span className="scanner-skin-copy">
-                <strong>{c}</strong>
-                <span>
-                  {c === "dry" && "A feeling of tightness or flaking"}
-                  {c === "normal" && "A comfortable, balanced feel"}
-                  {c === "oily" && "Shine or excess surface oil"}
-                </span>
-              </span>
-            </div>
-          ))}
+        <div className="scanner-benefits" aria-label="SkinWISE features">
+          <div className="scanner-benefit-card">
+            <span className="scanner-benefit-icon scanner-benefit-icon-analysis" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2L10 9l2-5.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span><strong>AI-assisted analysis</strong><small>Skin type and acne review</small></span>
+          </div>
+          <div className="scanner-benefit-card">
+            <span className="scanner-benefit-icon scanner-benefit-icon-routine" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3 20 6v5.2c0 4.4-3 7.8-8 9.8-5-2-8-5.4-8-9.8V6l8-3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                <path d="m8.5 12 2.3 2.3 4.8-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span><strong>Personalized routine</strong><small>Based on your scan results</small></span>
+          </div>
+          <div className="scanner-benefit-card">
+            <span className="scanner-benefit-icon scanner-benefit-icon-weather" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.7" />
+                <path d="M8 2v1.5M8 12.5V14m6-6h-1.5M3.5 8H2m10.2-4.2-1.1 1.1m-6.2 6.2-1.1 1.1m13.4 5.3H9.5a3.5 3.5 0 1 1 .6-7 5 5 0 0 1 9.4 1.8 2.4 2.4 0 0 1-.6 4.8Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span><strong>Current weather</strong><small>Local conditions when available</small></span>
+          </div>
         </div>
       </div>
 
@@ -201,13 +212,28 @@ export default function ScannerApp({ userId }: { userId: string }) {
               {(["upload", "camera"] as Mode[]).map((m) => (
                 <button
                   key={m}
+                  type="button"
                   onClick={() => setMode(m)}
                   aria-pressed={mode === m}
-                  className={`focus-ring rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                  className={`scanner-mode-button focus-ring rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                     mode === m ? "bg-ink text-paper" : "text-ink/60 hover:text-ink"
                   }`}
                 >
-                  {m === "upload" ? "Upload photo" : "Use camera"}
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    {m === "upload" ? (
+                      <>
+                        <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" strokeWidth="1.7" />
+                        <circle cx="9" cy="9" r="1.5" stroke="currentColor" strokeWidth="1.6" />
+                        <path d="m5 17 5-5 3 3 2-2 4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                      </>
+                    ) : (
+                      <>
+                        <path d="M8 6.5 9.2 4h5.6L16 6.5h2.5A2.5 2.5 0 0 1 21 9v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2.5 2.5 0 0 1 2.5-2.5H8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                        <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" strokeWidth="1.7" />
+                      </>
+                    )}
+                  </svg>
+                  {m === "upload" ? "Upload Photo" : "Use Camera"}
                 </button>
               ))}
             </div>
@@ -217,6 +243,28 @@ export default function ScannerApp({ userId }: { userId: string }) {
             ) : (
               <CameraCapture onImageReady={handleImageReady} />
             )}
+            <div className="scanner-weather-note" role="note">
+              <span className="scanner-weather-note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7.5 18h9.8a3.7 3.7 0 0 0 .4-7.4A5.4 5.4 0 0 0 7.5 9.2 4.4 4.4 0 0 0 7.5 18Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                  <path d="m9.5 14 1.7 1.7 3.5-3.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>
+                <strong>Current weather context</strong>
+                <span>Your photo is analyzed, and recommendations use current weather at your location when available.</span>
+              </span>
+              <span className="scanner-weather-note-art" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="18" cy="18" r="8" stroke="currentColor" strokeWidth="2.5" />
+                  <path d="M18 3v4m0 22v4m15-15h-4M7 18H3m25.6-10.6-2.8 2.8M10.2 25.8l-2.8 2.8m21.2 0-2.8-2.8m-15.6-15.6L7.4 8.4M22 37h14a6 6 0 0 0 0-12h-.4A8 8 0 0 0 20 28.5 4.3 4.3 0 0 0 22 37Z" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <div className="scanner-photo-recency" role="note">
+              <span className="scanner-photo-recency-icon" aria-hidden="true">!</span>
+              <p>For best results, upload a recent photo taken today.</p>
+            </div>
             <div className="scanner-tips">
               <p>Get the clearest result</p>
               <ul>

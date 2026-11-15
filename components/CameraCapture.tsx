@@ -70,8 +70,14 @@ export default function CameraCapture({ onImageReady }: CameraCaptureProps) {
   return (
     <div className="scanner-camera-card rounded-2xl border border-line bg-panel panel-elevated p-6 text-center">
       <div className="scanner-camera-heading">
-        <span className="scanner-camera-live" aria-hidden="true" />
-        <div>
+        <span className="scanner-camera-heading-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 6.5 9.2 4h5.6L16 6.5h2.5A2.5 2.5 0 0 1 21 9v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2.5 2.5 0 0 1 2.5-2.5H8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+            <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" strokeWidth="1.7" />
+          </svg>
+        </span>
+        <div className="scanner-camera-heading-copy">
+          <span className="scanner-camera-overline"><span className="scanner-camera-live" aria-hidden="true" /> LIVE CAMERA</span>
           <h2>Camera preview</h2>
           <p>Position your face comfortably inside the frame.</p>
         </div>
@@ -82,7 +88,7 @@ export default function CameraCapture({ onImageReady }: CameraCaptureProps) {
           autoPlay
           playsInline
           muted
-          className="w-full h-full object-cover -scale-x-100"
+          className="scanner-camera-video w-full h-full object-cover -scale-x-100"
         />
         {!ready && (
           <p className="absolute inset-0 flex items-center justify-center font-mono text-xs text-muted">
@@ -95,6 +101,10 @@ export default function CameraCapture({ onImageReady }: CameraCaptureProps) {
         disabled={!ready}
         className="scanner-capture-button focus-ring mt-5 inline-flex items-center justify-center rounded-full bg-ink text-paper px-6 py-2.5 text-sm font-medium disabled:opacity-40 transition-opacity hover:opacity-90"
       >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8 6.5 9.2 4h5.6L16 6.5h2.5A2.5 2.5 0 0 1 21 9v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2.5 2.5 0 0 1 2.5-2.5H8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+          <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" strokeWidth="1.7" />
+        </svg>
         Capture photo
       </button>
     </div>

@@ -9045,3 +9045,468 @@ input:focus-visible {
   .consultation-doctor-card,.consultation-appointment-card,.appointment-filter,.consultation-appointment-actions button,.consultation-appointment-actions a { transition: none; }
   .consultation-doctor-card:hover,.consultation-appointment-card:hover { transform: none; }
 }
+
+/* Skin analysis scanner: white and soft-lavender presentation. */
+.scanner-page {
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 54px) !important;
+  border: 1px solid #eeeaf8;
+  background:
+    radial-gradient(ellipse at 78% 4%, rgba(224, 216, 255, .42), transparent 34%),
+    linear-gradient(140deg, #fff 0%, #fdfcff 68%, #f6f3ff 100%);
+  box-shadow: 0 20px 54px -42px rgba(54, 43, 125, .38);
+}
+
+.scanner-page .scanner-intro { padding: clamp(8px, 1.5vw, 18px) 0; }
+
+.scanner-page .scanner-eyebrow {
+  margin-bottom: 17px !important;
+  color: #5e46c9;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+
+.scanner-page .scanner-eyebrow::before {
+  width: 0;
+  height: 1px;
+  border-radius: 0;
+  background: #927ff0;
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.scanner-page .scanner-title {
+  max-width: 520px;
+  color: #141d48;
+  font-size: clamp(40px, 4.35vw, 60px) !important;
+  font-weight: 750;
+  letter-spacing: -.058em;
+  line-height: 1.04 !important;
+}
+
+.scanner-title-accent {
+  position: relative;
+  display: inline-block;
+  color: #5c3fe0;
+  font-size: 1.12em;
+  letter-spacing: -.065em;
+}
+
+.scanner-title-accent::after {
+  position: absolute;
+  right: 2%;
+  bottom: -.08em;
+  left: 1%;
+  height: .11em;
+  border-bottom: 3px solid #684be6;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-3deg);
+}
+
+.scanner-page .scanner-description {
+  max-width: 450px;
+  margin-top: 20px;
+  color: #384266;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.72;
+}
+
+.scanner-flow {
+  max-width: 470px;
+  margin-top: 24px;
+}
+
+.scanner-flow li {
+  color: #424b70;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scanner-flow li span {
+  width: 29px;
+  height: 29px;
+  flex-basis: 29px;
+  border-color: #e4defb;
+  background: #f5f2ff;
+  color: #6149d5;
+  font-size: 10px;
+}
+
+.scanner-page .scanner-hero-portrait {
+  top: 50%;
+  right: -1%;
+  width: clamp(220px, 56%, 350px);
+  height: auto;
+  aspect-ratio: 7 / 8;
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(-50%);
+}
+
+.scanner-page .scanner-hero-portrait::after {
+  background: none;
+}
+
+.scanner-page .scanner-hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 100%);
+}
+
+.scanner-benefits {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 535px;
+  margin-top: 30px;
+}
+
+.scanner-benefit-card {
+  display: flex;
+  min-width: 0;
+  min-height: 94px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 12px 13px;
+  border: 1px solid rgba(230, 225, 246, .9);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 8px 20px -19px rgba(49, 41, 107, .36);
+  backdrop-filter: blur(8px);
+}
+
+.scanner-benefit-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid #ebe6ff;
+  border-radius: 12px;
+  background: #f2efff;
+  color: #6047dd;
+}
+
+.scanner-benefit-icon svg { width: 22px; height: 22px; }
+.scanner-benefit-icon-routine { border-color: #d9f0e8; background: #effaf5; color: #15936d; }
+.scanner-benefit-icon-weather { border-color: #e2e7ff; background: #f1f4ff; color: #6174d6; }
+.scanner-benefit-card > span:last-child { display: grid; min-width: 0; gap: 3px; }
+.scanner-benefit-card strong { color: #212a54; font-size: 10px; font-weight: 700; line-height: 1.35; }
+.scanner-benefit-card small { color: #77809a; font-size: 9px; line-height: 1.4; }
+
+.scanner-page .scanner-controls {
+  padding: clamp(18px, 2.4vw, 28px);
+  border-color: #eeeafa;
+  border-radius: 27px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 24px 50px -38px rgba(57, 43, 143, .42);
+}
+
+.scanner-page .scanner-mode-switch {
+  gap: 5px;
+  margin-bottom: 16px;
+  padding: 5px;
+  border-color: #f0edfa;
+  border-radius: 999px;
+  background: #f5f2ff;
+}
+
+.scanner-page .scanner-mode-switch button,
+.scanner-start > div:last-child > div:first-child button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  border-radius: 999px;
+  color: #29315c;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.scanner-page .scanner-mode-switch button svg { width: 20px; height: 20px; flex: 0 0 20px; }
+
+.scanner-page .scanner-mode-switch button[class*="bg-ink"],
+.scanner-start > div:last-child > div:first-child button[class*="bg-ink"] {
+  background: linear-gradient(135deg, #6847ed, #5436d4);
+  color: #fff;
+  box-shadow: 0 7px 16px -8px rgba(83, 53, 207, .55);
+}
+
+.scanner-page .scanner-upload-dropzone {
+  min-height: 270px;
+  padding: 26px 20px 22px;
+  border: 1.5px dashed #c9bdfb;
+  border-radius: 19px;
+  background: linear-gradient(155deg, #fff, #fdfcff);
+  box-shadow: inset 0 0 0 4px rgba(244, 241, 255, .34);
+}
+
+.scanner-page .scanner-upload-dropzone:hover,
+.scanner-page .scanner-upload-dropzone:focus-visible {
+  border-color: #866bf0;
+  background: #fff;
+  box-shadow: inset 0 0 0 4px rgba(244, 241, 255, .58), 0 12px 25px -22px rgba(81, 57, 192, .5);
+}
+
+.scanner-page .scanner-upload-dropzone.scanner-upload-dragging {
+  border-color: #674be4;
+  background: #f5f2ff;
+}
+
+.scanner-page .scanner-upload-icon {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 13px;
+  padding: 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #775fe9;
+  filter: drop-shadow(0 5px 8px rgba(97, 70, 220, .14));
+}
+
+.scanner-page .scanner-upload-overline {
+  margin-bottom: 4px;
+  color: #8a83a6;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+.scanner-page .scanner-upload-title {
+  color: #171f4b;
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.scanner-page .scanner-upload-description {
+  margin-top: 4px;
+  color: #6757c5;
+  font-size: 13px;
+}
+
+.scanner-page .scanner-upload-action,
+.scanner-page .scanner-capture-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  margin-top: 17px;
+  padding: 0 22px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6847ed, #5436d4);
+  box-shadow: 0 8px 16px -8px rgba(83, 53, 207, .52);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.scanner-page .scanner-upload-action svg,
+.scanner-page .scanner-capture-button svg { width: 19px; height: 19px; flex: 0 0 19px; }
+.scanner-page .scanner-upload-format { margin-top: 14px; color: #8990a5; font-size: 10px; line-height: 1.5; }
+.scanner-page .scanner-upload-dropzone:hover .scanner-upload-action { background: linear-gradient(135deg, #5c3cdd, #482bc4); }
+
+.scanner-page .scanner-camera-card,
+.scanner-page .scanner-camera-error {
+  padding: 20px;
+  border-color: #eeeafa;
+  border-radius: 19px;
+  background: linear-gradient(155deg, #fff, #fdfcff);
+  box-shadow: 0 8px 22px -22px rgba(52, 43, 104, .32);
+}
+
+.scanner-page .scanner-camera-heading {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.scanner-camera-heading-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid #e7e1ff;
+  border-radius: 14px;
+  background: #f4f1ff;
+  color: #6349dc;
+}
+
+.scanner-camera-heading-icon svg { width: 23px; height: 23px; }
+.scanner-camera-heading-copy { min-width: 0; }
+.scanner-camera-overline { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; color: #7869bf; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.scanner-camera-live { width: 7px; height: 7px; flex-basis: 7px; margin: 0; background: #53b995; box-shadow: 0 0 0 3px #e9f8f1; }
+.scanner-camera-heading h2 { color: #1d264e; font-size: 15px; }
+.scanner-camera-heading p { color: #747e98; font-size: 11px; }
+.scanner-page .scanner-camera-view { max-width: 360px; border: 1px solid #e2ddf2; border-radius: 17px; background: #f2effb; box-shadow: 0 8px 22px -20px rgba(58, 44, 143, .5); }
+.scanner-page .scanner-camera-video { display: block; }
+.scanner-page .scanner-capture-button { margin-top: 17px; }
+.scanner-page .scanner-capture-button:hover:not(:disabled) { background: linear-gradient(135deg, #5c3cdd, #482bc4); }
+
+.scanner-weather-note {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+  padding: 13px 14px;
+  border: 1px solid #e4defd;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #f6f3ff, #fbfaff 76%);
+}
+
+.scanner-weather-note-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #e0d9ff;
+  border-radius: 12px;
+  background: #fff;
+  color: #674ddf;
+}
+
+.scanner-weather-note-icon svg { width: 23px; height: 23px; }
+.scanner-weather-note > span:nth-child(2) { display: grid; gap: 3px; }
+.scanner-weather-note strong { color: #282e5d; font-size: 11px; font-weight: 700; }
+.scanner-weather-note > span:nth-child(2) > span { color: #657092; font-size: 10px; line-height: 1.5; }
+.scanner-weather-note-art { display: grid; place-items: center; height: 45px; border-left: 1px solid #ddd7f6; color: #8371e5; }
+.scanner-weather-note-art svg { width: 43px; height: 43px; }
+
+.scanner-photo-recency {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 9px;
+  padding: 9px 12px;
+  border: 1px solid #eee9fb;
+  border-radius: 13px;
+  background: #f7f5ff;
+}
+
+.scanner-photo-recency-icon {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  place-items: center;
+  border-radius: 50%;
+  background: #6849df;
+  box-shadow: 0 3px 8px rgba(83, 53, 207, .2);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.scanner-photo-recency p { margin: 0; color: #323963; font-size: 10px; font-weight: 600; line-height: 1.45; }
+
+.scanner-page .scanner-tips {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-color: #eeeaf6;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.scanner-page .scanner-tips p { color: #333d64; font-size: 11px; }
+.scanner-page .scanner-tips li { color: #727b94; font-size: 10px; }
+
+.scanner-page .scanner-privacy {
+  margin-top: 9px;
+  border-color: #eeeaf6;
+  border-radius: 13px;
+  background: #faf9fd;
+}
+
+.scanner-page .scanner-privacy-icon { color: #6650d6; }
+
+@media (max-width: 980px) {
+  .scanner-benefits { gap: 6px; }
+  .scanner-benefit-card { padding: 10px; }
+}
+
+@media (max-width: 760px) {
+  .scanner-page { grid-template-columns: minmax(0, 1fr); gap: 22px !important; }
+  .scanner-page .scanner-intro { min-height: 0; padding: 8px 0 0; }
+  .scanner-page .scanner-hero-portrait { top: 50%; right: 0; width: clamp(220px, 44%, 350px); height: auto; min-height: 0; opacity: .88; transform: translateY(-50%); }
+  .scanner-page .scanner-intro > :not(.scanner-hero-portrait) { max-width: 620px; }
+  .scanner-page .scanner-title { max-width: 600px; font-size: clamp(43px, 7.2vw, 58px) !important; }
+  .scanner-page .scanner-description { max-width: 540px; }
+  .scanner-benefits { max-width: 640px; margin-top: 23px; }
+  .scanner-benefit-card { min-height: 82px; }
+  .scanner-page .scanner-controls { width: 100%; max-width: 680px; margin: 0 auto; }
+}
+
+@media (max-width: 560px) {
+  .scanner-page { gap: 19px !important; padding: 22px 16px 18px !important; border-radius: 20px; }
+  .scanner-page .scanner-intro { padding-top: 4px; }
+  .scanner-page .scanner-hero-portrait { top: 0; right: -4%; width: clamp(180px, 58%, 250px); height: auto; min-height: 0; opacity: .32; transform: none; }
+  .scanner-page .scanner-title { max-width: 100%; font-size: clamp(39px, 11vw, 52px) !important; }
+  .scanner-page .scanner-description { max-width: 100%; margin-top: 15px; font-size: 13px; }
+  .scanner-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 17px; }
+  .scanner-flow li { align-items: flex-start; flex-direction: column; gap: 5px; font-size: 9px; }
+  .scanner-flow li span { width: 25px; height: 25px; flex-basis: 25px; }
+  .scanner-benefits { gap: 6px; margin-top: 19px; }
+  .scanner-benefit-card { min-height: 76px; gap: 6px; padding: 8px 7px; border-radius: 13px; }
+  .scanner-benefit-icon { width: 29px; height: 29px; flex-basis: 29px; border-radius: 10px; }
+  .scanner-benefit-icon svg { width: 19px; height: 19px; }
+  .scanner-benefit-card strong { font-size: 8px; }
+  .scanner-benefit-card small { font-size: 7px; }
+  .scanner-page .scanner-controls { padding: 14px; border-radius: 20px; }
+  .scanner-page .scanner-mode-switch { gap: 3px; margin-bottom: 12px; padding: 4px; }
+  .scanner-page .scanner-mode-switch button { gap: 6px; min-height: 42px; padding-inline: 8px; font-size: 11px; }
+  .scanner-page .scanner-mode-switch button svg { width: 18px; height: 18px; flex-basis: 18px; }
+  .scanner-page .scanner-upload-dropzone { min-height: 235px; padding: 21px 12px 18px; border-radius: 16px; }
+  .scanner-page .scanner-upload-icon { width: 54px; height: 54px; margin-bottom: 10px; }
+  .scanner-page .scanner-upload-title { font-size: 14px; }
+  .scanner-page .scanner-upload-description { font-size: 12px; }
+  .scanner-page .scanner-upload-action { min-height: 42px; margin-top: 14px; padding-inline: 18px; font-size: 12px; }
+  .scanner-page .scanner-upload-format { max-width: 260px; margin-top: 11px; font-size: 9px; }
+  .scanner-weather-note { grid-template-columns: 34px minmax(0, 1fr); gap: 9px; padding: 11px; }
+  .scanner-weather-note-icon { width: 34px; height: 34px; }
+  .scanner-weather-note-art { display: none; }
+  .scanner-weather-note strong { font-size: 10px; }
+  .scanner-weather-note > span:nth-child(2) > span { font-size: 9px; }
+  .scanner-photo-recency { align-items: flex-start; padding: 9px 10px; }
+  .scanner-photo-recency p { font-size: 9px; }
+  .scanner-page .scanner-camera-card,
+  .scanner-page .scanner-camera-error { padding: 14px; border-radius: 16px; }
+  .scanner-page .scanner-camera-view { max-width: 100%; }
+  .scanner-page .scanner-capture-button { min-height: 43px; margin-top: 14px; padding-inline: 18px; font-size: 12px; }
+  .scanner-page .scanner-tips { padding: 11px 12px; }
+  .scanner-page .scanner-tips li { font-size: 9px; }
+  .scanner-page .scanner-privacy { padding: 9px 10px; }
+  .scanner-page .scanner-privacy p { font-size: 9px; }
+}
+
+@media (max-width: 380px) {
+  .scanner-page .scanner-mode-switch button { gap: 4px; padding-inline: 5px; font-size: 10px; }
+  .scanner-page .scanner-mode-switch button svg { width: 16px; height: 16px; flex-basis: 16px; }
+  .scanner-benefit-card { padding-inline: 5px; }
+  .scanner-benefit-card small { font-size: 6.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner-benefit-card,
+  .scanner-page .scanner-upload-dropzone,
+  .scanner-page .scanner-mode-switch button,
+  .scanner-page .scanner-capture-button { transition: none; }
+}
